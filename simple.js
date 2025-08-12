@@ -1,5 +1,4 @@
 
-
 function tokenizor(input) {
     const str = input.trim();
 
@@ -18,6 +17,33 @@ function tokenizor(input) {
     return token;
 }
 
+function deTokenizor(tokens) {
+  return tokens
+    .map(token => token
+      .split('-')
+      .map(num => String.fromCharCode(Number(num)))
+      .join('')
+    )
+    .join('');
+}
 
-const output = tokenizor('Hii my name is Abhishek');
-console.log(output);
+
+const output1 = tokenizor('Hii my name is Abhishek');
+const output2 = deTokenizor(output1);
+console.log(output1);
+// Input string: Hii my name is Abhishek
+// [
+//   '72-105-105',
+//   '32-109-121',
+//   '32-110-97',
+//   '109-101-32',
+//   '105-115-32',
+//   '65-98-104',
+//   '105-115-104',
+//   '101-107'
+// ]
+
+console.log(output2);
+// Hii my name is Abhishek
+
+
